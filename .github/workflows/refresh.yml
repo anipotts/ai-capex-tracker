@@ -1,10 +1,8 @@
-# weekly refresh: sec -> databricks (bronze/silver/gold + checks) -> google sheet -> tableau public.
-# filings land quarterly, so weekly is plenty. a failed check stops the run before publishing.
+# manual refresh: sec -> databricks (bronze/silver/gold + checks) -> google sheet -> tableau public.
+# Automatic refresh is paused while the failing pipeline is repaired.
 name: refresh
 
 on:
-  schedule:
-    - cron: "17 13 * * 1" # mondays 13:17 utc, off the top of the hour when runners are busy
   workflow_dispatch:
 
 permissions:
@@ -44,7 +42,7 @@ jobs:
         run: uv run publish/google_sheet.py
 
       # main is protected (prs only), so snapshots land on their own `data` branch. a push
-      # there still counts as repo activity, which keeps github from disabling the schedule.
+      # there preserves snapshots separately from the protected source branch.
       - name: commit gold snapshot to the data branch if it changed
         run: |
           git config --global user.name "github-actions[bot]"
