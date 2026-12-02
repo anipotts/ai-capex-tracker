@@ -21,7 +21,9 @@ against delta tables in `workspace.ai_capex` (`run_databricks.py`).
 
 ## schedule
 
-`.github/workflows/refresh.yml` runs weekly on github actions: pull sec, upload bronze to a
+automatic refresh is paused while the failing pipeline is repaired.
+`.github/workflows/refresh.yml` remains available through GitHub Actions
+`workflow_dispatch` for an intentional manual refresh: pull sec, upload bronze to a
 databricks volume, rebuild silver and gold, run the checks, publish the sheet, and commit
 the gold csv to the `data` branch when it changed (`main` only takes pull requests).
 `data/gold/quarterly_capex.csv` on `main` is a seed copy. databricks free edition can't reach
